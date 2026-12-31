@@ -5,9 +5,11 @@ Custom fixed-wing flight firmware for the FMS Reflex V2 gyro board
 
 ## Photos
 
-![Reflex V2 top](docs/photos/top.jpg)
-![Reflex V2 bottom](docs/photos/bottom.jpg)
-![Reflex V2 headers](docs/photos/headers.jpg)
+![Reflex V2 solder side](docs/photos/solder-side.png)
+
+Solder side: the QFN MCU upper right, servo header pad arrays left and right,
+and a translucent tape patch over a dense via field in the centre. No chip
+markings are legible. The IMU is not on this side — only one IC is present.
 
 ## Board connections
 
