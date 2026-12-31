@@ -1,0 +1,55 @@
+[HELP]		;*****************************************************************************************************
+MODELMODE=1			;FlyMode 飞行模式，0=普通固定翼 1=固定翼，2=飞翼，3=V尾
+			
+OffsetAngleX=0		;AccelGyroParHX= 0;	//平衡水平偏移矫正值
+OffsetAngleY=120	;AccelGyroParHY= -660;	//-3.6d -=up
+			
+GyroInsMode=0		;gyro_InsMode=0;   	//陀螺仪安装模式，0=顺放正常平放，1=侧面安放、X\Z轴需要交换，2=横放、X\Y要交换
+Gyro_Dir=2			;gyro_Direction=2;	//接收机安装方向头尾 		1=头向后，2=头向前
+			
+GyroRevAil=0		;Reverse Ail;		
+GyroRevEle=0		;Reverse Ele;		
+GyroRevRud=0		;Reverse Rud;		
+				
+GyroAilP=28		;PID
+GyroAilI=30		;发送PID
+GyroAilD=40		;发送PID
+AilProportionDiv=6	;ail 感度除数
+AilDiv1=8		;
+AilDiv2=6		;
+
+GyroEleP=26		;PID
+GyroEleI=30		;PID
+GyroEleD=40		;发送PID
+EleProportionDiv=6	;ele 感度除数
+EleDiv1=8		;EleDiv1&0xf 
+EleDiv2=6		;EleDiv2&0xf
+EleDiv3=3		;if(EleDiv3&1)pathr=pathr*ailelerotcrates; if(EleDiv3&2)a=a*ailelerotcrates;
+				
+GyroRudP=16		;PID  0.6
+GyroRudI=30		;PID	0.008
+GyroRudD=40		;PID	5
+RudProportionDiv=6	;方向感度除数
+RudDiv1=10		;null
+RudDiv2=6		;null
+
+AilDR=1			;Reduction of action size 0.1-1  10% -100% 
+EleDR=1			;Reduction of action size
+RudDR=1			;Reduction of action size
+
+AilElecompensateDiv=10	;Divisor1  		10-200  10%-200% ail to ele div
+AilElecompensateDir=1	;compensate DIR 	1  -1		 ail to ele dir
+
+AilRudcompensateDiv=10	;Divisor1  		10-100  10%-100% ail to rud div
+AilRudcompensateDir=1	;compensate DIR 	1  -1		 ail to rud dir
+
+ThrcompensateDiv1=9	;Divisor1  		9=9		 thr to ele div1 b=c/9;
+ThrcompensateDiv2=36	;Divisor1  		36=3.6		 thr to ele div2 pathr=pathr+((b*b)/1000)*2.2; 
+ThrcompensateDir=1	;compensate DIR 	1  -1		 thr to ele dir  c2=c2+pathr*dir;
+
+tmp1=1			;tmp1=ail dr  		c1=(chail-120)*fdir;
+tmp2=1			;tmp2=ele dr		c2=(chele-120)*fdir;
+tmp3=60			;tmp3=ele exp div 	c=a/3; c=(c*c)/div;
+tmp4=1			;tmp4=init c2 dir
+tmp5=1			;bit0=ch5 ch7 change 0=ch5 1=ch7
+

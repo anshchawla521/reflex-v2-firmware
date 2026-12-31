@@ -1,0 +1,18 @@
+# Vendor downloads and extracted archives (untrusted, large, not ours)
+fms-download/
+fms-extract/
+*.rar
+
+# Original dropped archives
+reflex-v2-probe.zip
+reflex-v2-fc-core.zip
+
+# Flash dumps - keep these off the repo, back them up separately
+swd/dumps/*
+!swd/dumps/.gitkeep
+
+# Build output
+*.o
+*.elf
+*.map
+build/
