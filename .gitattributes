@@ -1,0 +1,25 @@
+# Normalize every text file to LF in the repository, and check it out as LF
+# too. This project's toolchain is Unix-oriented (bash build script, OpenOCD,
+# arm-none-eabi-gcc), and core.autocrlf=true on Windows would otherwise hand a
+# fresh clone CRLF line endings.
+* text=auto eol=lf
+
+# Shell scripts must keep LF: bash on a CRLF script fails with
+# "\r: command not found", which is painful to diagnose.
+*.sh    text eol=lf
+
+# Read by tools that expect Unix line endings.
+*.ld    text eol=lf
+*.cfg   text eol=lf
+*.py    text eol=lf
+
+# Never touch these.
+*.bin   binary
+*.elf   binary
+*.hex   binary
+*.rar   binary
+*.zip   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.heic  binary
