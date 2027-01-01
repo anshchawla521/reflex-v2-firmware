@@ -54,6 +54,26 @@ unavailable without soldering to the package pin.
 - Which IMU this is (marking `I253I / 600LA1 / 2134`) and which pins it uses
 - Whether pin 14 (PB0) is really a UART line, given it has no UART function
 
+## Stock firmware
+
+`swd/dumps/stock1.bin` is a full 64 KB image of the factory firmware, read out
+over SWD.
+
+| | |
+|---|---|
+| size | 65536 bytes |
+| sha256 | `5c91438aa92a4408c71d6d0a3802aa305f6c0510d30b99f8e3d7449d539998b5` |
+| verified | read twice, byte-identical |
+
+What the live target revealed when halted — servo pin map, clock tree, IMU bus
+type, flash protection — is in
+[docs/stock-firmware-findings.md](docs/stock-firmware-findings.md).
+How to reproduce the read is in [swd/README.md](swd/README.md).
+
+> The image is FMS's proprietary firmware, kept here only as a reference for
+> understanding this board's hardware. It is not covered by this repository's
+> licence and is not redistributable.
+
 ## N32L403K8Q7 pinout — QFN32 4×4
 
 Pin 1 is top-left, numbering counter-clockwise, viewed from the top.

@@ -7,9 +7,9 @@ fms-extract/
 reflex-v2-probe.zip
 reflex-v2-fc-core.zip
 
-# Flash dumps - keep these off the repo, back them up separately
-swd/dumps/*
-!swd/dumps/.gitkeep
+# Flash dumps: the verified stock image is tracked (see README).
+# The local duplicate backup is not.
+swd/dumps/backup/
 
 # Build output
 *.o
